@@ -1,0 +1,24 @@
+{
+  "name": "opendrip",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=apps/api\" \"npm run dev --workspace=apps/web\"",
+    "build": "npm run build --workspaces",
+    "deploy": "ts-node scripts/deploy.ts",
+    "seed": "ts-node scripts/seed-data.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@octokit/rest": "^22.0.1",
+    "stellar-sdk": "^13.3.0"
+  }
+}
